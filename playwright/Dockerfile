@@ -26,4 +26,7 @@ RUN set -eux \
   && mvn --version \
   && mvn exec:java -f ${HOME}/pom.xml -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps" \
   && mvn exec:java -f ${HOME}/pom.xml -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium" \
+  && echo "Removing WidevineCdm: Google's licence forbids redistributing it" \
+  && find / -xdev -type d -name WidevineCdm -path "*ms-playwright*" -prune -exec rm -rf {} + \
+  && test -z "$(find / -xdev -type d -name WidevineCdm -path "*ms-playwright*")" \
   && rm -f ${HOME}/pom.xml
